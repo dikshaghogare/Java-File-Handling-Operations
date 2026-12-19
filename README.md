@@ -52,3 +52,6 @@ Diksha
 ## 👩‍💻 Author
 
 **Diksha Ghogare**
+
+## 📌 Project Type
+Core Java Project
