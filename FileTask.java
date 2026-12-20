@@ -10,7 +10,7 @@ public class FileTask {
 
 	public static void main(String[] args) {
 
-		String path = "D:\\Diksha";
+		String path = System.getProperty("user.home") + File.separator + "Diksha";
 		File mainDir = new File(path);
 		mainDir.mkdirs();
 
@@ -61,10 +61,11 @@ public class FileTask {
 			try (FileInputStream fis = new FileInputStream(file1);
 					FileOutputStream fos = new FileOutputStream(indiaCopy)) {
 
-				int data;
+				byte[] buffer = new byte[1024];
+				int bytesRead;
 
-				while ((data = fis.read()) != -1) {
-					fos.write(data);
+				while ((bytesRead = fis.read(buffer)) != -1) {
+				    fos.write(buffer, 0, bytesRead);
 				}
 			}
 
@@ -75,10 +76,11 @@ public class FileTask {
 			try (FileInputStream fis2 = new FileInputStream(file6);
 					FileOutputStream fos2 = new FileOutputStream(myFlower)) {
 
-				int data2;
+				byte[] buffer2 = new byte[1024];
+				int bytesRead2;
 
-				while ((data2 = fis2.read()) != -1) {
-					fos2.write(data2);
+				while ((bytesRead2 = fis2.read(buffer2)) != -1) {
+				    fos2.write(buffer2, 0, bytesRead2);
 				}
 			}
 
